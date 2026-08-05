@@ -1,0 +1,25 @@
+#main-container {
+  display: flex;
+  
+}
+
+#main-container > section:first-child {
+  height: 100vh;
+  width: 500px !important; 
+  padding: 10px;
+  padding-top: 50px;
+  background-color: aliceblue;
+}
+#main-container > section:last-child {
+  width: 100%; 
+  
+}
+
+#main-container>section:first-child>h4{
+    font-style: italic;
+    text-decoration-line: underline;
+    margin-bottom: 40px;
+}
+#main-container> section:first-child>input{
+    margin-bottom: 30px;
+}

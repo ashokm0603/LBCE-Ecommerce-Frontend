@@ -3,6 +3,8 @@ import UserNavBar from "../../components/UserNavBar"
 import Video from "../../assets/videos/welcome-bg-video.mp4"
 import { Col, Row } from 'react-bootstrap';
 import Card from "../../components/Card";
+import ProductsCarousel from "../../components/ProductsCarousel";
+import Footer from "../../components/Footer";
 const Home = () => {
     const cards = [
         {
@@ -56,16 +58,23 @@ const Home = () => {
                     <video src={Video} autoPlay muted loop controls style={{ width: "100vw" }}></video>
                 </section>
 
-                <section id="card-container"> 
+                <section id="card-container">
                     <Row md={4} >
                         {
                             cards.map((item) => {
-                              return  <Card product={item} />
+                                return <Card product={item} />
                             })
                         }
                     </Row>
                 </section>
+                <section id="Carousel-Container">
+                    <h2 > Related to items you've viewed</h2>
+                    <ProductsCarousel />
+                </section>
             </main>
+            <footer>
+                <Footer/>
+            </footer>
         </div>
     )
 }
