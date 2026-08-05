@@ -1,0 +1,29 @@
+nav a {
+  color: aliceblue;
+  text-decoration: none;
+}
+nav li:hover {
+  transform: scale(1.1);
+  cursor: pointer;
+}
+nav a:hover {
+  text-shadow: 3px 3px 3px black;
+}
+
+#title {
+  position: absolute;
+  left: 40%;
+  font-style: italic;
+  padding: 10px;
+  top: 25%;
+  text-shadow: 3px 3px 3px aliceblue;
+}
+
+#title::first-letter{
+    font-size: 70px;
+}
+
+#card-container{
+    position:absolute;
+    top: 80%;
+}

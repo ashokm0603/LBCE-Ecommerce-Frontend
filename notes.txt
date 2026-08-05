@@ -1,0 +1,108 @@
+components:
+-----------
+        ->components are the Smallest UI blocks in web page
+        ->components are reusable in nature 
+
+        Types:
+            1. class based components
+                ->Any components that will be declear using class keyword
+                ->class Based components also StateFull components,because states are present
+                ->CBC contains constructors, this , super keyword and render() function
+                ->In CBC life cycle methods present
+
+            2. function based components 
+                ->Any components that will be declear using function keyword
+                ->function Based components also StateLess components,because states are not present
+                -> In FBC  constructors, this , super keyword and render() function not present
+                ->In FBC life cycle methods present
+
+            syntax 1:
+            ----------
+            function ComponentName(){
+                return(
+                    --- html code----
+                )
+            }
+            export default ComponentName;
+
+            syntax 2:
+            -----------
+            const ComponentName=function(){
+                return (
+                    --html code---
+                )
+            }
+            export default ComponentName;
+
+            syntax 3:
+            -----------
+            const ComponentName=()=>{
+                return(
+                    ---html code---
+                )
+            }
+            export default ComponentName;
+
+
+JSX(javascript and XML):
+------------------------
+    ->jsx is similar to html that contains both js and html
+    ->.jsx file names is always starts uppercase 
+    ->jsx components return must have parent tag
+    ->Jsx will support empty fragments <> </>
+    ->React will understand only jsx code but browser's will jsx it will understand only js 
+    ->to compile jsx to js using next generation compiler called 'babel js'
+
+
+
+States:
+-------
+    ->States are used to hold Data/ values
+    ->states are present in only class based components
+    ->states are mutable in nature
+
+hooks (react version 16.8):
+---------------------------
+    ->hooks are used to make function based components as a state full 
+    ->Ex:
+         useState(), useNavigate(), useMemo(), useEffect(), useCallback(),useRef(), useReduce()..etc 
+
+
+
+Routers:
+--------
+    ->Routers are used to navigate form one page (component) to another page( component)
+    ->using react-router-dom package we will achieve navigation's
+
+    1. <BrowserRouter></BrowserRouter>
+    2. <Routes></Routes>
+    3. <Route/>
+
+    syntax 👍
+    ------------
+    return(
+        <BrowserRouter>
+            <Routes>
+                <Route path="" element={}/>
+                <Route path="" element={}/>
+                <Route path="" element={}/>
+                        .
+                        .
+                        .
+            </Routes>
+        </BrowserRouter>
+    )
+
+
+Props(Properties ):
+------------------
+    ->Props are nothing but Properties used to transfer data from one component(parent component) to another component(Child component)
+    ->Props are immutable 
+    ->Props are present both in CBC and FBC 
+    ->Props are similar to html attributes
+
+Prop drilling:
+---------------
+    ->Transfer data from grandParent to parent , parent to child component , child component to grandChild component this process is called as Prop drilling
+    ->Prop drilling Is drawback due unused memory in child components
+    ->To overcome this in FBC we used Context API's and useContext()

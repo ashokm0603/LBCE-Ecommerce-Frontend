@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+.form-container {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-image: url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQXXCIyeZk9jOnpmMtjMOW9R5f2AUfG_GlikQNkltPC6dRX2FHkClrkq4IT&s=10");
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+.form-container > form {
+  box-shadow: 10px 10px 10px aliceblue;
+  padding: 30px 50px;
+  border-radius: 20px 60px;
+  backdrop-filter: blur(20px);
+}
+
+.form-container label {
+  color: aliceblue;
+  font-weight: bold;
+  font-style: italic;
+}
+
+.username::after {
+  content: "🙎🏻*";
+  color: red;
+  font-weight: bold;
+}
+
+.password::after {
+    content: "🔐*";
+    color: red;
+    font-weight: bold;
+}
+
+.form-container h1 {
+  color: rgb(165, 163, 163);
+  font-style: italic;
+  font-size: 40px;
+  margin-bottom: 20px;
+  text-shadow: 5px 5px 8px aliceblue;
+}
+.form-container h1::first-letter {
+  font-size: 70px;
+}
+
+#icons{
+  position:relative;
+  bottom: 32px;
+  left: 200px;
+}
+#icons:hover{
+  cursor: pointer;
+}
+
+#link{
+  color: aliceblue;
+}
