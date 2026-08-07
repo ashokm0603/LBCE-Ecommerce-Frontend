@@ -22,10 +22,21 @@ const Login = function () {
             setUsername("");
             setPassword("")
             toast.success("Login Successful");
-            
-            setTimeout(() => {
-                navigate("/home")
-            }, 3000);
+
+            if (response.data.role === "user") {
+                setTimeout(() => {
+                    navigate("/home")
+                }, 3000);
+            }
+            else if (response.data.role === "vendor") {
+                setTimeout(() => {
+                    navigate("/dashboard")
+                }, 3000);
+            } else if (response.data.role === "admin") {
+                setTimeout(() => {
+                    navigate("/admin-dashboard")
+                }, 3000);
+            }
         } catch (error) {
             console.log(error);
             toast.error("Login failed");
