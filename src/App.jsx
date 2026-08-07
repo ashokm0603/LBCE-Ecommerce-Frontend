@@ -9,6 +9,7 @@ import About from "./pages/users/About";
 import Products from "./pages/users/Products";
 import Cart from "./pages/users/Cart";
 import Profile from "./pages/users/Profile";
+import UserProtectedRoute from "./components/UserProtectedRoute";
 const App = () => {
   return (
     <BrowserRouter>
@@ -19,10 +20,17 @@ const App = () => {
         {/* users routers  */}
         <Route path="home" element={<Home />} />
         <Route path="about" element={<About />} />
-        <Route path="products" element={<Products />} />
-        <Route path="cart" element={<Cart />} />
+        <Route path="products" element={
+          <UserProtectedRoute>
+            <Products />
+          </UserProtectedRoute>} />
+        <Route path="cart" element={
+          <UserProtectedRoute>
+            <Cart />
+          </UserProtectedRoute>
+        } />
         <Route path="user-profile" element={<Profile />} />
-        
+
         <Route path="*" element={<PageNotFound />} />
       </Routes>
     </BrowserRouter>

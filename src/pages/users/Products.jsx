@@ -1,11 +1,11 @@
-/* eslint-disable no-useless-assignment */
 /* eslint-disable react-hooks/set-state-in-effect */
-/* eslint-disable no-unused-vars */
-import { useEffect, useMemo, useState } from "react"
+import { useEffect, useState } from "react"
 import UserNavBar from "../../components/UserNavBar"
-import axios from 'axios';
 import "../../assets/css/productStylings.css"
 import { Col, Row } from 'react-bootstrap';
+import axios from 'axios';
+import { toast,ToastContainer } from "react-toastify";
+
 const Products = () => {
   const [products, setProducts] = useState([]);
   const [FilterProducts, setFilterProducts] = useState([]);
@@ -32,6 +32,25 @@ const Products = () => {
     console.log(updatedProducts);
     setFilterProducts(updatedProducts);
   }
+
+  const addToCart = async (id) => {
+    try {
+      const userId = localStorage.getItem('id');
+      const token=localStorage.getItem("token")
+      const response = await axios.post("http://localhost:3000/api/cart/add", {
+        userId: userId,
+        productId: id
+      }, {
+        headers: { Authorization: `Bearer ${token}` }
+      })
+      console.log(response);
+      toast.success("product added successfully")
+    } catch (error) {
+      console.log(error);
+      toast.error("failed to add product")
+    }
+  }
+
 
   return (
     <div>
@@ -66,7 +85,7 @@ const Products = () => {
                     </div>
                     <div className="card-footer flex justify-center items-center">
                       <button className="btn btn-success mx-2">Buy</button>
-                      <button className="btn btn-warning ">Add Cart</button>
+                      <button className="btn btn-warning" onClick={() => addToCart(item._id)}>Add Cart</button>
                     </div>
                   </div>
                 </Col>
@@ -75,6 +94,7 @@ const Products = () => {
           </Row>
         </section>
       </main>
+      <ToastContainer/>
     </div>
   )
 }

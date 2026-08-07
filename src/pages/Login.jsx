@@ -5,23 +5,27 @@ import { useState } from "react";
 import { toast, ToastContainer } from "react-toastify";
 import axios from "axios";
 import { Link } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 const Login = function () {
     const [username, setUsername] = useState("")
     const [password, setPassword] = useState("")
     const [showPass, setShowPass] = useState(false)
+    const navigate = useNavigate()
 
     const handleSubmit = async (e) => {
         try {
             e.preventDefault()
             const response = await axios.post("http://localhost:3000/api/login", { username: username, password: password });
-
-            window.console.log(response.data);
-
-           localStorage.setItem("token",response.data.token)
+            localStorage.setItem("token", response.data.token)
+            localStorage.setItem("id", response.data.id)
+            localStorage.setItem("role", response.data.role)
             setUsername("");
             setPassword("")
             toast.success("Login Successful");
             
+            setTimeout(() => {
+                navigate("/home")
+            }, 3000);
         } catch (error) {
             console.log(error);
             toast.error("Login failed");
