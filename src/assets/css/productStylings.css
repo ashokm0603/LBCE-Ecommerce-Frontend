@@ -1,3 +1,5 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Faster+One&display=swap');
 #main-container {
   display: flex;
   
@@ -22,4 +24,15 @@
 }
 #main-container> section:first-child>input{
     margin-bottom: 30px;
+}
+
+
+/* products page stylings  */
+#products-title{
+  font-size: 50px;
+  background-image: linear-gradient(salmon, red);
+  color: transparent;
+  -webkit-background-clip: text;
+  font-family: "Faster One", system-ui;
+  text-decoration: underline double 1px black;
 }

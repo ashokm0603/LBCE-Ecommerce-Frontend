@@ -11,7 +11,7 @@ import Cart from "./pages/users/Cart";
 import Profile from "./pages/users/Profile";
 import UserProtectedRoute from "./components/UserProtectedRoute";
 import VendorDashboard from "./pages/venders/VendorDashboard";
-import AddProduct from './pages/venders/AddProduct';
+import {AddProduct} from './pages/venders/AddProduct';
 import ViewOrders from './pages/venders/ViewOrders';
 import ViewProduct from "./pages/venders/ViewProduct";
 import VendorProfile from './pages/venders/VendorProfile';

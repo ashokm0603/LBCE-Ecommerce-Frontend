@@ -5,6 +5,8 @@ const VendorDashboard = () => {
   return (
     <div>
      <VendorNavBar/>
+  
+     
      
      <Card className="text-center">
       <Card.Header>Featured</Card.Header>

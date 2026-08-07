@@ -1,8 +1,10 @@
-/* eslint-disable no-unused-vars */
+
 import { Button, Col, Form, Row } from "react-bootstrap"
 import VendorNavBar from "../../components/VendorNavBar"
 import { useState } from "react"
-const AddProduct = () => {
+import { toast, ToastContainer } from 'react-toastify';
+import axios from 'axios';
+export const AddProduct = () => {
 
   const [product, setProduct] = useState({
     name: "",
@@ -19,17 +21,35 @@ const AddProduct = () => {
     setProduct({ ...product, [e.target.name]: e.target.value })
   }
 
-const handleSubmit=(e)=>{
-  e.preventDefault()
-  console.log(product);
-}
+  const handleSubmit = async (e) => {
+    try {
+      e.preventDefault();
+      const token = localStorage.getItem("token")
+      const response = await axios.post("http://localhost:3000/api/add-product", product, { headers: { Authorization: `Bearer ${token}` } })
+      console.log(response.data);
+      setProduct({
+        name: "",
+        brand: "",
+        cost: "",
+        image: "",
+        about: "",
+        reviews: "",
+        quantity: "",
+        discount: "",
+      })
+      toast.success("product added")
+    } catch (error) {
+      console.log(error);
+      toast.error("failed to add product")
+    }
+  }
 
   return (
     <div>
       <VendorNavBar />
       <div className="form-container">
         <Form onSubmit={handleSubmit}>
-            <h1 className="text-center">Add New Product</h1>
+          <h1 className="text-center">Add New Product</h1>
           <Row>
             <Col>
               <Form.Group>
@@ -44,7 +64,6 @@ const handleSubmit=(e)=>{
               </Form.Group>
             </Col>
           </Row>
-
           <Row>
             <Col>
               <Form.Group>
@@ -93,8 +112,9 @@ const handleSubmit=(e)=>{
           </Row>
         </Form>
       </div>
+      <ToastContainer/>
     </div>
   )
 }
 
-export default AddProduct
+
