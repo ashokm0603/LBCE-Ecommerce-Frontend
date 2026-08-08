@@ -5,13 +5,25 @@ import VendorNavBar from "../../components/VendorNavBar"
 import axios from "axios"
 import { Col, Row } from "react-bootstrap"
 import { toast, ToastContainer } from "react-toastify"
+import SideBar from "../../components/SideBar"
 const ViewProduct = () => {
   const [products, setProducts] = useState([])
+   const [product, setProduct] = useState({
+        name: "",
+        brand: "",
+        cost: "",
+        image: "",
+        about: "",
+        reviews: "",
+        quantity: "",
+        discount: "",
+    })
+
   const fetchProducts = async () => {
     try {
       const token = localStorage.getItem("token")
       const response = await axios.get("http://localhost:3000/api/get-products", { headers: { Authorization: `Bearer ${token}` } })
-      console.log(response.data.allProducts);
+  
       setProducts(response.data.allProducts)
     } catch (error) {
       console.log(error);
@@ -35,6 +47,18 @@ const ViewProduct = () => {
   }
 
 
+  
+    const getProduct = async (id) => {
+        try {
+            const token = localStorage.getItem("token")
+            const productDetails = await axios.get(`http://localhost:3000/api/get-product/${id}`, { headers: { Authorization: `Bearer ${token}` } });
+            setProduct({ ...product, ...productDetails.foundProduct })
+            console.log(productDetails.foundProduct);
+        } catch (error) {
+            console.log(error);
+        }
+    }
+
   return (
     <div>
       <VendorNavBar />
@@ -45,7 +69,7 @@ const ViewProduct = () => {
         {
           products.map((items) => {
             return items.ProductsDetails.map((pdt) => {
-              console.log(pdt);
+             
               return (<Col>
                 <div className="card flex flex-col items-center">
                   <div className="card-header">
@@ -56,11 +80,13 @@ const ViewProduct = () => {
                     <h5>Brand : {pdt.brand}</h5>
                     <h5>Price : ₹ {pdt.cost}.00</h5>
                     <p>{pdt.about}</p>
-                    <span>{pdt._id}</span>
+               
                   </div>
                   <div className="card-footer">
                     <button className="btn btn-danger" onClick={() => deleteProduct(pdt._id)}>Delete</button>
-                    <button className="btn btn-warning mx-2">Update </button>
+                    <button className="btn btn-warning mx-2" onClick={()=>getProduct(pdt._id)}> 
+                      <SideBar key={0} product={pdt} fetchProductsFun={fetchProducts} placement={"end"} name={"end"} />
+                    </button>
                   </div>
                 </div>
               </Col>)
