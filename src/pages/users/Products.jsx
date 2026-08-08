@@ -12,7 +12,7 @@ const Products = () => {
 
   const fetchProducts = async () => {
     try {
-      const response = await axios.get(`http://localhost:3000/api/products-pagination?page=${1}&&limit=${6}`);
+      const response = await axios.get(`https://lbce-ecommerce-backend.onrender.com/api/products-pagination?page=${1}&&limit=${6}`);
       console.log(response.data.data);
       setProducts(response.data.data)
       setFilterProducts(response.data.data)
@@ -37,7 +37,7 @@ const Products = () => {
     try {
       const userId = localStorage.getItem('id');
       const token=localStorage.getItem("token")
-      const response = await axios.post("http://localhost:3000/api/cart/add", {
+      const response = await axios.post("https://lbce-ecommerce-backend.onrender.com/api/cart/add", {
         userId: userId,
         productId: id
       }, {

@@ -23,7 +23,7 @@ export default function SideBar({ ...props }) {
         try {
             e.preventDefault();
             const token = localStorage.getItem("token")
-            const response = await axios.put(`http://localhost:3000/api/update-product/${product._id}`, product, { headers: { Authorization: `Bearer ${token}` } })
+            const response = await axios.put(`https://lbce-ecommerce-backend.onrender.com/api/update-product/${product._id}`, product, { headers: { Authorization: `Bearer ${token}` } })
             console.log(response.data);
             setProduct({
                 name: "",

@@ -25,7 +25,7 @@ export const AddProduct = () => {
     try {
       e.preventDefault();
       const token = localStorage.getItem("token")
-      const response = await axios.post("http://localhost:3000/api/add-product", product, { headers: { Authorization: `Bearer ${token}` } })
+      const response = await axios.post("https://lbce-ecommerce-backend.onrender.com/api/add-product", product, { headers: { Authorization: `Bearer ${token}` } })
       console.log(response.data);
       setProduct({
         name: "",

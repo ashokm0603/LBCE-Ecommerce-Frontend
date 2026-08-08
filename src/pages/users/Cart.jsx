@@ -13,7 +13,7 @@ const Cart = () => {
         try {
             const token = localStorage.getItem("token")
             const id = localStorage.getItem('id')
-            const response = await axios.get(`http://localhost:3000/api/cart/products?userId=${id}`, {
+            const response = await axios.get(`https://lbce-ecommerce-backend.onrender.com/api/cart/products?userId=${id}`, {
                 headers: {
                     Authorization: `Bearer ${token}`
                 }
@@ -31,7 +31,7 @@ const Cart = () => {
         try {
             const Uid = localStorage.getItem('id')
             const token = localStorage.getItem("token");
-            const response = await axios.delete(`http://localhost:3000/api/cart/remove?userId=${Uid}&&productId=${id}`, { headers: { Authorization: `Bearer ${token}` } });
+            const response = await axios.delete(`https://lbce-ecommerce-backend.onrender.com/api/cart/remove?userId=${Uid}&&productId=${id}`, { headers: { Authorization: `Bearer ${token}` } });
             fetchCartProducts()
             toast.success("product Removed");
             console.log(response);

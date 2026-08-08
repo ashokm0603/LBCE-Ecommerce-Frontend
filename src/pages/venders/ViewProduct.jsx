@@ -22,7 +22,7 @@ const ViewProduct = () => {
   const fetchProducts = async () => {
     try {
       const token = localStorage.getItem("token")
-      const response = await axios.get("http://localhost:3000/api/get-products", { headers: { Authorization: `Bearer ${token}` } })
+      const response = await axios.get("https://lbce-ecommerce-backend.onrender.com/api/get-products", { headers: { Authorization: `Bearer ${token}` } })
   
       setProducts(response.data.allProducts)
     } catch (error) {
@@ -36,7 +36,7 @@ const ViewProduct = () => {
   const deleteProduct = async (id) => {
     try {
       const token = localStorage.getItem("token")
-      const response = await axios.delete(`http://localhost:3000/api/delete-product/${id}`, { headers: { Authorization: `Bearer ${token}` } })
+      const response = await axios.delete(`https://lbce-ecommerce-backend.onrender.com/api/delete-product/${id}`, { headers: { Authorization: `Bearer ${token}` } })
       console.log(response);
       fetchProducts()
       toast.success("product deleted")
@@ -51,7 +51,7 @@ const ViewProduct = () => {
     const getProduct = async (id) => {
         try {
             const token = localStorage.getItem("token")
-            const productDetails = await axios.get(`http://localhost:3000/api/get-product/${id}`, { headers: { Authorization: `Bearer ${token}` } });
+            const productDetails = await axios.get(`https://lbce-ecommerce-backend.onrender.com/api/get-product/${id}`, { headers: { Authorization: `Bearer ${token}` } });
             setProduct({ ...product, ...productDetails.foundProduct })
             console.log(productDetails.foundProduct);
         } catch (error) {

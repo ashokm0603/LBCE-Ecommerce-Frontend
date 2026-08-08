@@ -1,4 +1,4 @@
-/* eslint-disable react-hooks/exhaustive-deps */
+
 import axios from "axios";
 import { useMemo, useState } from "react"
 
@@ -10,7 +10,7 @@ const QuantityBtn = (props) => {
             setQuantity(quantity + 1)
             const Uid = localStorage.getItem("id")
             const token = localStorage.getItem('token')
-            const response = await axios.post("http://localhost:3000/api/cart/add-quantity", {
+            const response = await axios.post("https://lbce-ecommerce-backend.onrender.com/api/cart/add-quantity", {
                 "userId": Uid,
                 "count": quantity+1,
                 "productId": props.productId
